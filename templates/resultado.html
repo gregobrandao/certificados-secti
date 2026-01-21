@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SECTI-GO | PRONATEC — Resultado</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="hero" aria-label="Resultado da solicitação">
+      <div class="hero-top">
+        <div>
+          <h2>Resultado da solicitação</h2>
+          <p>{{ mensagem }}</p>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:18px;">
+        <a href="/" class="btn btn-ghost">Voltar para a página inicial</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SECTI-GO | PRONATEC — Certificação</title>
+  <meta name="description" content="Sistema de Certificação de Alunos — SECTI-GO em parceria com o PRONATEC." />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+  <!-- JS -->
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>SECTI-GO | PRONATEC</h1>
+          <small>Sistema de Certificação de Alunos</small>
+        </div>
+      </div>
+
+      <div class="search">
+        <div class="searchbar" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="O que você está procurando?" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="themeBtn" title="Alternar tema" aria-label="Alternar tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 0 1 11.2 3 7 7 0 1 0 21 12.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="profileBtn" title="Acessar" aria-label="Acessar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="breadcrumbs">
+      <div class="crumb">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span>Página inicial</span>
+      </div>
+    </div>
+
+    <section class="hero" aria-label="Aplicações disponíveis">
+      <div class="hero-top">
+        <div>
+          <h2>Sistema de Certificação de Alunos</h2>
+          <p>
+            Consulte e emita certificados de cursos ofertados pela SECTI-GO em parceria com o PRONATEC.
+            Utilize a opção “Certificados &amp; Histórico” para informar CPF e e-mail e receber os documentos.
+          </p>
+          <div class="pill-row">
+            <span class="pill"><span class="dot" aria-hidden="true"></span> <b>SECTI-GO</b> • Certificação oficial</span>
+            <span class="pill"><span class="dot" aria-hidden="true"></span> <b>PRONATEC</b> • Formação profissional</span>
+            <span class="pill"><span class="dot" aria-hidden="true"></span> Interface responsiva e acessível</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="appsGrid">
+        <!-- Card: Certificados -->
+        <a class="card" href="#"
+           data-app="certificados"
+           data-title="Certificados & Histórico"
+           data-subtitle="Emitir certificados e receber por e-mail"
+           onclick="openCertModal(); return false;">
+          <div class="card-left">
+            <div class="app-icon" data-tone="green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M7 3h10a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 7h6M9 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-title">
+              <strong>Certificados &amp; Histórico</strong>
+              <span>Emissão e envio por e-mail (CPF)</span>
+            </div>
+          </div>
+          <span class="badge"><span class="mini-dot" aria-hidden="true"></span> Educacional</span>
+        </a>
+
+        <!-- Card: Importação (área restrita) -->
+        <a class="card" href="#"
+           data-app="importacao"
+           data-title="Importação de Planilha"
+           data-subtitle="Atualizar base de conclusões"
+           onclick="showToast('Área restrita', 'Função disponível apenas para usuários administrativos.'); return false;">
+          <div class="card-left">
+            <div class="app-icon" data-tone="amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M8 11l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-title">
+              <strong>Importação de Planilha</strong>
+              <span>Atualização da base de cursos concluídos</span>
+            </div>
+          </div>
+          <span class="badge"><span class="mini-dot" aria-hidden="true"></span> Administração</span>
+        </a>
+
+        <!-- Card: Painéis -->
+        <a class="card" href="#"
+           data-app="painel"
+           data-title="Painéis & Indicadores"
+           data-subtitle="Acompanhamento de certificações"
+           onclick="showToast('Em breve', 'Módulo de painéis e indicadores em implantação.'); return false;">
+          <div class="card-left">
+            <div class="app-icon" data-tone="blue" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 19V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M8 16v-6M12 16V8M16 16v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-title">
+              <strong>Painéis &amp; Indicadores</strong>
+              <span>Acompanhamento gerencial</span>
+            </div>
+          </div>
+          <span class="badge"><span class="mini-dot" aria-hidden="true"></span> BI</span>
+        </a>
+
+        <!-- Card: Suporte -->
+        <a class="card" href="#"
+           data-app="suporte"
+           data-title="Suporte"
+           data-subtitle="Dúvidas e chamados"
+           onclick="showToast('Suporte', 'Consulte o canal oficial de atendimento da SECTI-GO.'); return false;">
+          <div class="card-left">
+            <div class="app-icon" data-tone="pink" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M8 8h8M8 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-title">
+              <strong>Suporte</strong>
+              <span>Atendimento ao cidadão</span>
+            </div>
+          </div>
+          <span class="badge"><span class="mini-dot" aria-hidden="true"></span> Cidadão</span>
+        </a>
+      </div>
+
+      <div class="footer">
+        <span>© SECTI-GO • PRONATEC</span>
+        <span>Sistema de Certificação de Alunos — Emissão e validação de certificados.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: Certificados -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <strong id="certTitle">Solicitar certificados</strong>
+        <button class="icon-btn" onclick="closeCertModal()" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="form" id="certForm" method="POST" action="/solicitar">
+          <div class="row">
+            <div class="field">
+              <label for="cpf">CPF</label>
+              <input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="seuemail@dominio.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" onclick="closeCertModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Enviar certificados</button>
+          </div>
+
+          <p class="hint">
+            O sistema localizará os cursos concluídos associados ao CPF informado
+            e enviará os certificados para o e-mail indicado, quando houver registros disponíveis.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <strong id="toastTitle"></strong>
+    <span id="toastMsg"></span>
+  </div>
+</body>
+</html>
